@@ -25,6 +25,14 @@ Serve para entender rápido do que um vídeo fala, para tirar o texto de um tuto
 
 **Como pedir:** "olha esse reel: <link>", "o que tem nesse vídeo?", "quero fazer um igual a esse" ou `/ler-video`.
 
+### 🔍 assistir-video (novo)
+
+Irmã da ler-video, para quando você quer **recriar** uma referência. Tira um quadro em cada corte de cena, monta um relatório em linha do tempo com fala e imagem lado a lado e tem o **modo desmontar**: mapa com um quadro de cada plano, ritmo (planos, duração média, cortes por 10 s), BPM, picos de som e uma tabela para preencher plano a plano com a origem (filmado, grafismo, tela, IA), como refazer e o que não copiar.
+
+**Como pedir:** "desmonta esse reel pra eu recriar: <link>" ou `/assistir-video`. Pelo terminal: `python ~/.claude/skills/assistir-video/scripts/assistir.py <link> --desmontar`.
+
+Precisa, além do resto: `python -m pip install numpy pillow librosa`.
+
 ### 🎙️ transcrever-audio
 
 Áudio do WhatsApp (.ogg/.opus), gravação de reunião, aula, MP3 ou vídeo que já está no computador vira **texto com minutagem** e **legenda `.srt`** pronta para editor de vídeo. Aceita vários arquivos de uma vez. Depois o Claude entrega o que você pedir: texto limpo, resumo, ata ou lista do que foi combinado.
@@ -68,7 +76,7 @@ O `curl-cffi` é o que deixa o yt-dlp baixar do TikTok. O `"av<19"` segura uma p
 Remove-Item -Recurse -Force "$env:TEMP\skills-video-audio" -ErrorAction SilentlyContinue
 git clone https://github.com/Guiair21/skills-video-audio.git "$env:TEMP\skills-video-audio"
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
-foreach ($s in "ler-video", "transcrever-audio", "estudar-assunto") { Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\skills\$s" -ErrorAction SilentlyContinue }
+foreach ($s in "ler-video", "assistir-video", "transcrever-audio", "estudar-assunto") { Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\skills\$s" -ErrorAction SilentlyContinue }
 Copy-Item -Recurse -Force "$env:TEMP\skills-video-audio\skills\*" "$env:USERPROFILE\.claude\skills\"
 ```
 
@@ -102,6 +110,7 @@ Depois feche e abra de novo o PowerShell e o Claude Code, senão eles não enxer
 | Skill | Pasta |
 |---|---|
 | ler-video | `C:\Users\<seu usuário>\ler-video\<site>-<código>\` |
+| assistir-video | `referencias\<vídeo>\` na pasta onde o Claude Code está aberto (muda com `--saida`) |
 | transcrever-audio | ao lado do áudio, ou onde você pedir |
 | estudar-assunto | `C:\Users\<seu usuário>\estudos\<assunto>\`, e a skill nova em `.claude\skills\<assunto>\` |
 
